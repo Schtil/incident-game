@@ -45,10 +45,90 @@ body.last .led{animation:none;background:#d7ff32;box-shadow:0 0 .45em #b3ff33}
 #rules svg{margin:0;width:28%}
 #rules article{width:100%}#rules h2{font-size:9vw}#rules p{font-size:18px}
 }
+
+body{background:#141414;color:#e6e6e6;font-family:Inter,"Segoe UI",Arial,sans-serif}
+.logo,.logo svg{display:block;width:clamp(155px,17vw,310px);height:auto}
+header{align-items:center}nav{font-size:clamp(15px,1.3vw,26px)}
+h2,#rules h2{letter-spacing:-.042em;line-height:1.04}
+#hero{background:none}
+#hero:before,#hero:after{position:absolute;content:"";background:#999}
+#hero:before{left:50%;top:15%;bottom:12%;width:1px}
+#hero:after{left:4%;top:15%;width:44%;height:1px}
+h1{left:4%;top:34%;font:700 5.65vw/1.05 Inter,"Segoe UI",Arial,sans-serif;text-align:left;letter-spacing:-.055em;transform:none;width:45%}
+.course{position:absolute;left:4%;top:21%;font-size:clamp(16px,1.5vw,32px)}
+.intro{top:51%;bottom:auto;width:39%;line-height:1.36}
+.cta{border-radius:9px;background:#fff;color:#141414;padding:.88em 1.35em}
+#hero .cta{left:4%;right:auto;bottom:17%}
+.tag{background:#141414;color:white;padding:.5em .9em;border-radius:6px;border:0}
+#ai .tag,#score .tag{background:white;color:#141414}
+#rules b{color:#ddd}#rules p{letter-spacing:-.012em}
+.portable{display:none}
+@media(max-width:900px),(max-aspect-ratio:1/1),(pointer:coarse) and (max-height:600px){
+ html{scroll-snap-type:none;scroll-behavior:auto}
+ body{background:#141414;color:#eee}
+ header,footer{left:0;right:0;padding:0 5%;color:#eee;background:#141414}
+ header{top:0;height:54px;border-bottom:1px solid #444}
+ footer{bottom:0;height:calc(44px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);border-top:1px solid #444}
+ #stage,nav,#hero:before,#hero:after{display:none}
+ .logo svg,.logo{width:152px}
+ #full,#next{width:40px;height:40px;font-size:23px}
+ #dots{gap:0}#dots button{width:clamp(19px,6vw,42px);height:40px;padding:0 2px}
+ #dots button:before{height:3px}
+ #num{font-size:11px;letter-spacing:0}
+ section,section:nth-child(even),#hero,#rules{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:100svh;padding:78px 6% calc(75px + env(safe-area-inset-bottom));gap:22px;scroll-snap-align:none;background:var(--paper);color:var(--text);border-bottom:1px solid #8886}
+ article,#score article,#rules article{width:min(100%,620px);background:none}
+ h1,.intro,#hero .cta,.course,#rules aside{position:static;transform:none;text-align:center;margin:0}
+ .course{order:-2;font-size:16px}
+ h1{order:-1;font-size:clamp(34px,11vw,76px);width:100%;white-space:normal}
+ .intro{font-size:clamp(17px,4.6vw,22px);width:min(100%,510px)}
+ h2,#rules h2{font-size:clamp(34px,8.5vw,56px);margin:.36em 0 .45em}
+ p,#rules p{font-size:clamp(17px,4.5vw,21px);line-height:1.39}
+ #rules p{gap:.65em;padding:.65em 0}
+ #rules aside{display:flex;gap:12px;align-items:center;justify-content:center;font-size:16px;width:100%}
+ #rules svg{width:20%;margin:0}
+ .scores div{font-size:clamp(14px,3.8vw,18px);overflow-wrap:anywhere}
+ .portable{display:block;position:relative;flex:none;width:18em;height:11.4em;font-size:min(3.55vw,16px);margin:1em 0;transform:rotate(-4deg);border-radius:1.65em;box-shadow:0 .29em #090909,0 .65em 1em #0003}
+ #hero .portable{font-size:min(4.15vw,19px);transform:rotate(-7deg);margin:1.2em 0}
+ .portable .screenMsg{font-size:1.52em;letter-spacing:-.055em;line-height:1.25;margin:.14em 0 .06em;white-space:nowrap}
+ .portable .screenSub{font-size:.78em}
+ #rules .screenMsg{font-size:1.84em;margin:.05em 0;text-align:center}
+ #rules .screenSub{text-align:center}
+ #rules .led{background:#d7ff32;box-shadow:0 0 .45em #b3ff33}
+ .portable .led{animation:none}
+ .portable .keys i{pointer-events:auto!important;cursor:pointer}
+ #rules .keys i:last-child{pointer-events:none!important}
+ .portable .keys i:first-child{pointer-events:none!important}
+ @media(max-height:500px){header{position:absolute}section,section:nth-child(even),#rules{padding-top:32px}#hero{padding-top:68px}}
+}
 </style>
-<header><a href="#hero"><b>ЦУ / SRE</b></a><nav><a href="#before">Подготовка</a><a href="#alert">Инцидент</a><a href="#ai">ИИ</a><a href="#score">Баллы</a><a href="#rules">Правила</a></nav><button id="full" aria-label="Полный экран" title="Полный экран (F)">⛶</button></header>
+<header><a href="#hero"><span class="logo" aria-label="Центральный университет"><svg width="548" height="97" viewBox="0 0 548 97" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M99.579 41.8497L71.1055 59.9683V93.8664L67.0156 96.2965L43.9544 83.5011L49.2844 80.1121L65.5948 89.1549V63.4648L38.7147 80.5832L0 59.2327V54.4551L28.4652 36.3364V2.43014L32.5551 0L71.0973 21.3753V53.397L92.6721 39.6675L76.3452 30.6248V24.2849L99.5707 37.0721L99.579 41.4349V41.8497ZM62.9257 58.6045L31.3314 41.0893L6.90688 56.6372L32.5716 70.8544L38.5176 74.1442L62.9339 58.6045H62.9257ZM65.5866 24.6569L33.9841 7.13338V36.2207L65.5784 53.7359V24.6569H65.5866Z" fill="currentColor"/>
+<path d="M511.838 66.1787H499.943V59.5371H531.893V66.1787H519.998V89.4895H511.838V66.1787Z" fill="currentColor"/>
+<path d="M467.772 59.5371H495.077V65.7881H475.933V71.1708H490.693V77.2047H475.933V83.2386H495.251V89.4895H467.772V59.5371Z" fill="currentColor"/>
+<path d="M441.789 66.1787H429.895V59.5371H461.844V66.1787H449.95V89.4895H441.789V66.1787Z" fill="currentColor"/>
+<path d="M415.728 69.5647L399.71 89.4895H390.941V59.5371H399.102V79.462L415.12 59.5371H423.889V89.4895H415.728V69.5647Z" fill="currentColor"/>
+<path d="M350.037 74.557C350.037 71.6486 350.428 69.2177 351.253 67.2209C352.034 65.224 353.163 63.6179 354.682 62.359C356.158 61.1436 357.981 60.2754 360.151 59.7111C362.322 59.1901 364.753 58.9297 367.488 58.9297C372.48 58.9297 376.473 59.7545 379.425 61.3606C382.334 63.0102 384.027 65.8752 384.417 69.9123H376.17C375.866 68.0022 374.954 66.7434 373.478 66.1356C372.002 65.5279 370.005 65.224 367.488 65.224C366.142 65.224 364.927 65.3109 363.798 65.5279C362.669 65.745 361.714 66.1356 360.889 66.7C360.065 67.2643 359.457 68.0022 359.023 69.0007C358.545 69.9991 358.328 71.2579 358.328 72.7773V76.25C358.328 79.2453 359.153 81.2855 360.846 82.2839C362.539 83.2823 364.753 83.8032 367.488 83.8032C369.919 83.8032 371.872 83.4994 373.348 82.8916C374.824 82.3273 375.779 81.1553 376.213 79.3755H384.461C383.983 83.2389 382.29 86.0171 379.382 87.6233C376.43 89.2728 372.48 90.0976 367.488 90.0976C364.753 90.0976 362.322 89.8371 360.151 89.3162C357.981 88.7953 356.158 87.9271 354.682 86.7551C353.163 85.583 352.034 83.9769 351.253 81.9366C350.428 79.9398 350.037 77.4655 350.037 74.557Z" fill="currentColor"/>
+<path d="M314.47 59.5371H334.916C338.605 59.5371 341.384 60.4487 343.163 62.2719C344.943 64.0951 345.811 66.6128 345.811 69.8251C345.811 73.1242 344.943 75.6854 343.163 77.5086C341.384 79.3318 338.605 80.2434 334.916 80.2434H322.631V89.4895H314.47V59.5371ZM337.52 70.4763V69.2608C337.52 68.2624 337.216 67.481 336.652 66.8299C336.044 66.1787 335.089 65.8749 333.743 65.8749H322.631V73.9056H333.743C335.089 73.9056 336.044 73.6017 336.652 72.9506C337.216 72.3429 337.52 71.5181 337.52 70.4763Z" fill="currentColor"/>
+<path d="M279.912 59.5371H307.217V65.7881H288.073V71.1708H302.832V77.2047H288.073V83.2386H307.39V89.4895H279.912V59.5371Z" fill="currentColor"/>
+<path d="M242.302 59.5371H262.661C265.656 59.5371 268 60.1448 269.606 61.3603C271.212 62.5758 272.037 64.399 272.037 66.7865C272.037 68.2624 271.69 69.6081 270.995 70.8235C270.257 72.0824 268.998 72.994 267.175 73.6017C269.216 74.1226 270.691 74.9908 271.603 76.2497C272.515 77.5086 272.949 78.9845 272.949 80.7209C272.949 83.5425 272.124 85.7129 270.518 87.2323C268.868 88.7516 266.394 89.4895 263.095 89.4895H242.302V59.5371ZM263.876 68.5662V67.7415C263.876 66.8299 263.572 66.0919 262.965 65.6144C262.313 65.1369 261.445 64.8765 260.273 64.8765H250.376V71.6049H260.273C261.445 71.6049 262.313 71.3444 262.965 70.8235C263.572 70.3026 263.876 69.5647 263.876 68.5662ZM264.788 80.8945V79.7659C264.788 78.7674 264.441 78.0295 263.789 77.4652C263.095 76.9443 262.096 76.6838 260.794 76.6838H250.376V84.1502H260.794C262.053 84.1502 263.051 83.8897 263.746 83.3254C264.441 82.7611 264.788 81.9797 264.788 80.8945Z" fill="currentColor"/>
+<path d="M225.749 69.5647L209.731 89.4895H200.962V59.5371H209.123V79.462L225.141 59.5371H233.91V89.4895H225.749V69.5647Z" fill="currentColor"/>
+<path d="M160.427 59.5371H168.588V70.7801H184.476V59.5371H192.636V89.4895H184.476V77.4218H168.588V89.4895H160.427V59.5371Z" fill="currentColor"/>
+<path d="M129.554 89.4895L134.025 81.8495L119.439 59.5371H128.425L138.279 74.6436L147.135 59.5371H155.165L137.541 89.4895H129.554Z" fill="currentColor"/>
+<path d="M539.839 24.5349L523.82 44.4598H515.052V14.5073H523.213V34.4322L539.231 14.5073H547.999V44.4598H539.839V24.5349ZM521.52 4.74023H528.031C528.118 5.91228 528.465 6.73706 529.03 7.21457C529.594 7.69207 530.462 7.95252 531.634 7.95252C532.806 7.95252 533.674 7.69207 534.239 7.21457C534.803 6.73706 535.15 5.91228 535.194 4.74023H541.749C541.662 7.25797 540.793 9.16799 539.144 10.4269C537.494 11.6857 534.977 12.3369 531.634 12.3369C528.292 12.3369 525.774 11.6857 524.124 10.4269C522.431 9.16799 521.563 7.25797 521.52 4.74023Z" fill="currentColor"/>
+<path d="M464.174 14.5078H472.335V23.7974H484.576C488.266 23.7974 491.044 24.709 492.824 26.5322C494.604 28.3554 495.472 30.9165 495.472 34.1722C495.472 37.3845 494.604 39.9023 492.824 41.7255C491.044 43.5487 488.266 44.4603 484.576 44.4603H464.174V14.5078ZM487.181 34.78V33.4343C487.181 32.4793 486.877 31.6979 486.269 31.0902C485.618 30.5259 484.663 30.222 483.317 30.222H472.335V38.0357H483.317C484.663 38.0357 485.618 37.7318 486.269 37.1241C486.877 36.5598 487.181 35.7784 487.181 34.78ZM498.511 14.5078H506.672V44.4603H498.511V14.5078Z" fill="currentColor"/>
+<path d="M423.638 14.5078H431.799V25.7508H447.686V14.5078H455.847V44.4603H447.686V32.3925H431.799V44.4603H423.638V14.5078Z" fill="currentColor"/>
+<path d="M386.812 14.5078H394.972V23.7974H407.214C410.904 23.7974 413.682 24.709 415.462 26.5322C417.241 28.3554 418.11 30.9165 418.11 34.1722C418.11 37.3845 417.241 39.9023 415.462 41.7255C413.682 43.5487 410.904 44.4603 407.214 44.4603H386.812V14.5078ZM409.818 34.78V33.4343C409.818 32.4793 409.515 31.6979 408.907 31.0902C408.256 30.5259 407.301 30.222 405.955 30.222H394.972V38.0357H405.955C407.301 38.0357 408.256 37.7318 408.907 37.1241C409.515 36.5598 409.818 35.7784 409.818 34.78Z" fill="currentColor"/>
+<path d="M344.994 37.2977H345.819C347.729 37.2977 348.944 36.4729 349.509 34.8234C350.03 33.1738 350.29 30.5259 350.29 26.9229V14.5078H378.463V44.4603H370.302V21.1494H357.887V26.9229C357.887 30.1352 357.756 32.87 357.453 35.0838C357.149 37.3411 356.628 39.1643 355.846 40.51C355.022 41.8991 353.936 42.8975 352.591 43.5052C351.202 44.1564 349.422 44.4603 347.251 44.4603H344.994V37.2977Z" fill="currentColor"/>
+<path d="M317.925 14.5078H329.168L342.061 44.4603H333.553L330.731 37.8186H315.451L312.629 44.4603H304.989L317.925 14.5078ZM317.969 31.915H328.213L323.091 19.8472L317.969 31.915Z" fill="currentColor"/>
+<path d="M274.129 14.5078H294.575C298.264 14.5078 301.043 15.4194 302.822 17.2426C304.602 19.0658 305.47 21.5835 305.47 24.7958C305.47 28.0949 304.602 30.6561 302.822 32.4793C301.043 34.3025 298.264 35.2141 294.575 35.2141H282.29V44.4603H274.129V14.5078ZM297.179 25.447V24.2315C297.179 23.2331 296.875 22.4517 296.311 21.8006C295.703 21.1494 294.748 20.8456 293.403 20.8456H282.29V28.8763H293.403C294.748 28.8763 295.703 28.5724 296.311 27.9213C296.875 27.3136 297.179 26.4888 297.179 25.447Z" fill="currentColor"/>
+<path d="M248.145 21.1494H236.251V14.5078H268.2V21.1494H256.306V44.4603H248.145V21.1494Z" fill="currentColor"/>
+<path d="M198.537 14.5078H206.698V25.7508H222.586V14.5078H230.747V44.4603H222.586V32.3925H206.698V44.4603H198.537V14.5078Z" fill="currentColor"/>
+<path d="M164.413 14.5078H191.718V20.7588H172.574V26.1415H187.333V32.1754H172.574V38.2093H191.891V44.4603H164.413V14.5078Z" fill="currentColor"/>
+<path d="M150.39 50.9717V44.4603H122.521V14.5078H130.682V37.8186H145.832V14.5078H153.993V37.8186H158.03V50.9717H150.39Z" fill="currentColor"/>
+</svg>
+</span></a><nav><a href="#before">Подготовка</a><a href="#alert">Инцидент</a><a href="#ai">ИИ</a><a href="#score">Баллы</a><a href="#rules">Правила</a></nav><button id="full" aria-label="Полный экран" title="Полный экран (F)">⛶</button></header>
 <div id="bar"></div><main>
-<section id="hero"><h1>INCIDENT GAME</h1><div class="intro">Сегодня вы дежурите в <b>Book Detective</b>. Мы устроим сбой. Ваша задача — заметить его и помочь пользователям.</div><a class="cta" href="#before">Как играть <span>↓</span></a></section>
+<section id="hero"><h1>Инцидент-гейм</h1><div class="course">Курс «SRE и облачные технологии»</div><div class="intro">Сегодня вы дежурите в <b>Book Detective</b>. Мы устроим сбой. Ваша задача — заметить его и помочь пользователям.</div><a class="cta" href="#before">Как играть <span>↓</span></a></section>
 <section id="before"><article><div class="tag">До старта</div><h2>Включите запись экрана</h2><p>Запись обязательна на протяжении всей игры. Проверьте, что видны и браузер, и терминал.</p><p>Откройте Book Detective, Faultline и Sage. Проверьте доступ к кластеру через <b>kubectl</b>.</p><p class="note">Объясняйте по ходу работы, какую версию проверяете, что увидели и почему выбрали следующий шаг.</p></article></section>
 <section id="alert"><article><div class="tag">Первый сигнал</div><h2>Что видит пользователь?</h2><p>Сбой может быть в коде, релизе, сети или Kubernetes. Причину заранее не скажем. Покажите алерт или симптом, который заметили сами.</p><p>В Faultline откройте <b>«Мои инциденты» → «Создать инцидент»</b>. Укажите, что сломалось, когда вы это заметили, кого затронуло и насколько это критично.</p><p class="note">Если о сбое первым сообщил преподаватель, это повлияет на оценку за обнаружение. Продолжайте расследование.</p></article></section>
 <section id="ai"><article><div class="tag">Диагностика и ИИ</div><h2>Проверьте свою версию</h2><p>Свяжите симптом с гипотезой. Выберите проверку и скажите, какой результат подтвердит или опровергнет версию.</p><p><b>До обращения к ИИ</b> сами изучите метрики, логи или ресурсы в Sage, kubectl или другом инструменте. Покажите результат. Сузьте поиск до компонента, зависимости или участка сети.</p><p class="note">Готовый ответ ИИ лишает балла за соответствующее самостоятельное решение. Документация и помощь с синтаксисом разрешены. Обоснованная гипотеза засчитывается, даже если она не подтвердилась.</p></article></section>
@@ -67,32 +147,46 @@ body.last .led{animation:none;background:#d7ff32;box-shadow:0 0 .45em #b3ff33}
 <div id="stage" aria-hidden="true"><div id="shadow"></div><div id="pager"><div class="back">FAULTLINE // SRE</div><div class="face"><div class="brand"><div class="led"></div><span>FAULTLINE</span><div class="grill"></div></div><div class="lcd"><div class="status"><span>▂▄▆ BOOK DETECTIVE</span><span id="state"></span><span>▰▰▰</span></div><div id="msg"></div><div id="sub"></div></div><div class="keys"><i></i><i>◀</i><i>▶</i><i>ACK</i></div></div></div></div>
 <footer><span id="num"></span><div id="dots"></div><button id="next" aria-label="Следующий экран">↓</button></footer>
 <script>
-const $=s=>document.querySelector(s),pages=[...document.querySelectorAll('section')],pager=$('#pager'),mobile=matchMedia('(max-width:760px),(max-aspect-ratio:1/1)'),still=matchMedia('(prefers-reduced-motion:reduce)');
+const $=s=>document.querySelector(s),pages=[...document.querySelectorAll('section')],pager=$('#pager'),mobile=matchMedia('(max-width:900px),(max-aspect-ratio:1/1),(pointer:coarse) and (max-height:600px)'),still=matchMedia('(prefers-reduced-motion:reduce)');
 const data=[
-['#173fec','ON CALL','INCIDENT GAME','Дежурный инженер',50,57,-12,-19,10],
-['#dcff46','READY','CHECK LIST','Запись экрана?',26,49,10,19,-9],
-['#ff5738','ПРИМЕР','HTTP 500','Импорт книг · 10:02',74,50,-9,-18,9],
-['#171927','ПРИМЕР','5XX ↑','Изучаем логи',26,48,8,15,-9],
-['#ffe052','ПРИМЕР','ESCALATION','Вызов команды',74,51,-11,-17,8],
-['#b1e6ff','ПРИМЕР','HTTP 200','Импорт книг · 10:14',26,52,9,15,-8],
-['#173fec','SRE','10 БАЛЛОВ','Запись включили?',76,48,-10,-15,10],
-['#151925','МСК','','До 11:20 МСК',20.5,44,-5,9,-4]];
+['#141414','ON CALL','INCIDENT GAME','Дежурный инженер',74,51,-12,-19,10],
+['#e6e6e6','READY','CHECK LIST','Запись экрана?',26,49,10,19,-9],
+['#e6e6e6','ПРИМЕР','HTTP 500','Импорт книг · 10:02',74,50,-9,-18,9],
+['#141414','ПРИМЕР','5XX ↑','Изучаем логи',26,48,8,15,-9],
+['#e6e6e6','ПРИМЕР','ESCALATION','Вызов команды',74,51,-11,-17,8],
+['#e6e6e6','ПРИМЕР','HTTP 200','Импорт книг · 10:14',26,52,9,15,-8],
+['#141414','SRE','10 БАЛЛОВ','Запись включили?',76,48,-10,-15,10],
+['#141414','МСК','','До 11:20 МСК',20.5,44,-5,9,-4]];
 const last=pages.length-1,clock=new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
-function tick(){if(current===last)$('#msg').textContent=clock.format(new Date())}
+function tick(){
+ const value=clock.format(new Date());
+ if(mobile.matches)$('#rules .screenMsg').textContent=value;
+ else if(current===last)$('#msg').textContent=value;
+}
 setInterval(tick,1000);
 $('.scores').innerHTML=['Обнаружение','Ведение в Faultline','Проверка гипотезы','Локализация','Действие или эскалация','Инструменты диагностики','Постмортем или итог','Своя гипотеза','Своя проверка','Своё решение'].map((t,i)=>'<div><b>'+String(i+1).padStart(2,'0')+'</b>'+t+'</div>').join('');
-for(let i=1;i<=44;i++){let el=document.createElement('div');el.className='slice';el.style.transform='translateZ(-'+i*.05+'em)';if(i===28||i===29)el.style.background='#08090c';pager.prepend(el)}
+function addDepth(){if(mobile.matches||pager.querySelector('.slice'))return;for(let i=1;i<=44;i++){let el=document.createElement('div');el.className='slice';el.style.transform='translateZ(-'+i*.05+'em)';if(i===28||i===29)el.style.background='#08090c';pager.prepend(el)}}addDepth();mobile.addEventListener('change',addDepth)
 let current=-1,tilt=0,frame=0;
 function go(i){pages[Math.max(0,Math.min(i,pages.length-1))].scrollIntoView()}
 pages.forEach((s,i)=>{let b=document.createElement('button');b.title=s.querySelector('h1,h2').textContent;b.setAttribute('aria-label',b.title);b.onclick=()=>go(i);$('#dots').append(b)});
 document.querySelectorAll('.keys i').forEach((el,i)=>{if(i)el.onclick=()=>go(i===1?Math.max(0,current-1):current+1)});
+pages.forEach((section,i)=>{
+ const d=data[i],unit=document.createElement('div'),face=$('#pager .face').cloneNode(true);
+ section.style.setProperty('--paper',d[0]);section.style.setProperty('--text',d[0]==='#141414'?'#f6f6f6':'#141414');
+ unit.className='portable';
+ ['state','msg','sub'].forEach((id,j)=>{const el=face.querySelector('#'+id);el.removeAttribute('id');el.className=['screenState','screenMsg','screenSub'][j];el.textContent=d[j+1]});
+ face.querySelectorAll('.keys i').forEach((key,k)=>{if(k)key.onclick=()=>go(i+(k===1?-1:1))});
+ unit.append(face);section.prepend(unit)
+});
+mobile.addEventListener('change',()=>{current=-1;update()});
 function render(){
 frame=0;let m=mobile.matches,y=scrollY,idx=0;
 while(idx<pages.length-1&&pages[idx+1].offsetTop<=y)idx++;
 let a=pages[idx],b=pages[idx+1],f=b?Math.max(0,Math.min(1,(y-a.offsetTop)/(b.offsetTop-a.offsetTop))):0;
 let n=idx+(f>=.5?1:0),d=data[n];
-if(n!==current){current=n;document.body.style.backgroundColor=d[0];document.body.style.color=[0,3,6,last].includes(n)?'#fffdf1':'#13151b';
+if(n!==current){current=n;document.body.style.backgroundColor=m?'':d[0];document.body.style.color=m?'':d[0]==='#141414'?'#f6f6f6':'#141414';
 ['state','msg','sub'].forEach((id,j)=>$('#'+id).textContent=d[j+1]);document.body.classList.toggle('last',n===last);tick();$('#num').textContent='0'+(n+1)+' / 0'+pages.length;$('#next').textContent=n===last?'↑':'↓';$('#next').setAttribute('aria-label',n===last?'В начало':'Следующий экран');[...$('#dots').children].forEach((el,i)=>el.classList.toggle('on',i===n))}
+if(m){$('#bar').style.width='0';return}
 let t=still.matches?+(f>=.5):f*f*(3-2*f),v=k=>data[idx][k]*(1-t)+data[Math.min(idx+1,last)][k]*t;
 let x=m?50:v(4),h=m?(n===0?51:21):v(5);
 pager.style.left=$('#shadow').style.left=x+'%';pager.style.top=h+'%';$('#shadow').style.top=(h+24)+'%';
