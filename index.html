@@ -129,7 +129,7 @@ h1{left:4%;top:34%;font:700 5.65vw/1.05 Inter,"Segoe UI",Arial,sans-serif;text-a
 </span></a><nav><a href="#before">Подготовка</a><a href="#alert">Инцидент</a><a href="#ai">ИИ</a><a href="#score">Баллы</a><a href="#rules">Правила</a></nav><button id="full" aria-label="Полный экран" title="Полный экран (F)">⛶</button></header>
 <div id="bar"></div><main>
 <section id="hero"><h1>Инцидент-гейм</h1><div class="course">Курс «SRE и облачные технологии»</div><div class="intro">Сегодня вы дежурите в <b>Book Detective</b>. Мы устроим сбой. Ваша задача — заметить его и помочь пользователям.</div><a class="cta" href="#before">Как играть <span>↓</span></a></section>
-<section id="before"><article><div class="tag">До старта</div><h2>Включите запись экрана</h2><p>Запись обязательна на протяжении всей игры. Проверьте, что видны и браузер, и терминал.</p><p>Откройте Book Detective, Faultline и Sage. Проверьте доступ к кластеру через <b>kubectl</b>.</p><p class="note">Объясняйте по ходу работы, какую версию проверяете, что увидели и почему выбрали следующий шаг.</p></article></section>
+<section id="before"><article><div class="tag">До старта</div><h2>Проверьте прокторинг</h2><p>Убедитесь, что прокторинг работает и на записи видны браузер и терминал. Отдельно записывать экран не нужно.</p><p>Откройте Book Detective, Faultline и Sage. Проверьте доступ к кластеру через <b>kubectl</b>.</p><p class="note">Объясняйте по ходу работы, какую версию проверяете, что увидели и почему выбрали следующий шаг.</p></article></section>
 <section id="alert"><article><div class="tag">Первый сигнал</div><h2>Что видит пользователь?</h2><p>Сбой может быть в коде, релизе, сети или Kubernetes. Причину заранее не скажем. Покажите алерт или симптом, который заметили сами.</p><p>В Faultline откройте <b>«Мои инциденты» → «Создать инцидент»</b>. Укажите, что сломалось, когда вы это заметили, кого затронуло и насколько это критично.</p><p class="note">Если о сбое первым сообщил преподаватель, это повлияет на оценку за обнаружение. Продолжайте расследование.</p></article></section>
 <section id="ai"><article><div class="tag">Диагностика и ИИ</div><h2>Проверьте свою версию</h2><p>Свяжите симптом с гипотезой. Выберите проверку и скажите, какой результат подтвердит или опровергнет версию.</p><p><b>До обращения к ИИ</b> сами изучите метрики, логи или ресурсы в Sage, kubectl или другом инструменте. Покажите результат. Сузьте поиск до компонента, зависимости или участка сети.</p><p class="note">Готовый ответ ИИ лишает балла за соответствующее самостоятельное решение. Документация и помощь с синтаксисом разрешены. Обоснованная гипотеза засчитывается, даже если она не подтвердилась.</p></article></section>
 <section id="action"><article><div class="tag">Действие или эскалация</div><h2>Кто может это исправить?</h2><p><b>Вы сами.</b> Объясните выбор и снизьте влияние сбоя. Вызов другой команды этот шаг не заменит.</p><p><b>Нужна платформа.</b> Через Faultline вызовите конкретную команду. Объясните, почему зовёте её, передайте симптомы, результаты проверок, что вы не можете проверить сами и точный запрос. Скорость ответа на балл не влияет.</p><p class="note">Обновляйте таймлайн в Faultline по ходу расследования. Для каждого шага фиксируйте время, действие и результат.</p></article></section>
@@ -141,7 +141,7 @@ h1{left:4%;top:34%;font:700 5.65vw/1.05 Inter,"Segoe UI",Arial,sans-serif;text-a
 <p><b>01</b><span>Расследуйте сбой в Book Detective и восстановите сервис. Если нужна помощь платформы, вызовите команду через Faultline и объясните почему.</span></p>
 <p><b>02</b><span>В таймлайне Faultline фиксируйте наблюдения, гипотезы, действия и их результаты.</span></p>
 <p><b>03</b><span>Поиск, ИИ-ассистенты и агенты разрешены. Мы учитываем самостоятельность, поэтому готовые решения из внешних источников могут снизить оценку.</span></p>
-<p><b>04</b><span><strong>Записывайте экран от начала до конца.</strong> Оценку выставим по записи и материалам в Faultline.</span></p>
+<p><b>04</b><span><strong>Не отключайте прокторинг до конца зачёта.</strong> Оценку выставим по записи прокторинга и материалам в Faultline.</span></p>
 </article></section>
 </main>
 <div id="stage" aria-hidden="true"><div id="shadow"></div><div id="pager"><div class="back">FAULTLINE // SRE</div><div class="face"><div class="brand"><div class="led"></div><span>FAULTLINE</span><div class="grill"></div></div><div class="lcd"><div class="status"><span>▂▄▆ BOOK DETECTIVE</span><span id="state"></span><span>▰▰▰</span></div><div id="msg"></div><div id="sub"></div></div><div class="keys"><i></i><i>◀</i><i>▶</i><i>ACK</i></div></div></div></div>
@@ -150,12 +150,12 @@ h1{left:4%;top:34%;font:700 5.65vw/1.05 Inter,"Segoe UI",Arial,sans-serif;text-a
 const $=s=>document.querySelector(s),pages=[...document.querySelectorAll('section')],pager=$('#pager'),mobile=matchMedia('(max-width:900px),(max-aspect-ratio:1/1),(pointer:coarse) and (max-height:600px)'),still=matchMedia('(prefers-reduced-motion:reduce)');
 const data=[
 ['#141414','ON CALL','INCIDENT GAME','Дежурный инженер',74,51,-12,-19,10],
-['#e6e6e6','READY','CHECK LIST','Запись экрана?',26,49,10,19,-9],
+['#e6e6e6','READY','CHECK LIST','Прокторинг?',26,49,10,19,-9],
 ['#e6e6e6','ПРИМЕР','HTTP 500','Импорт книг · 10:02',74,50,-9,-18,9],
 ['#141414','ПРИМЕР','5XX ↑','Изучаем логи',26,48,8,15,-9],
 ['#e6e6e6','ПРИМЕР','ESCALATION','Вызов команды',74,51,-11,-17,8],
 ['#e6e6e6','ПРИМЕР','HTTP 200','Импорт книг · 10:14',26,52,9,15,-8],
-['#141414','SRE','10 БАЛЛОВ','Запись включили?',76,48,-10,-15,10],
+['#141414','SRE','10 БАЛЛОВ','Прокторинг работает?',76,48,-10,-15,10],
 ['#141414','МСК','','До 11:20 МСК',20.5,44,-5,9,-4]];
 const last=pages.length-1,clock=new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
 function tick(){
