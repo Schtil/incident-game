@@ -1,0 +1,108 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Incident Game · Book Detective</title>
+<style>
+*{box-sizing:border-box}html{scroll-snap-type:y proximity;scroll-behavior:smooth}body{margin:0;background:#173fec;color:#fffdf1;font:18px Arial,sans-serif;--ink:#13151b;--lime:#dcff46}
+header,footer{position:fixed;left:4%;right:4%;display:flex;align-items:center;justify-content:space-between;z-index:5;pointer-events:none}header{top:3.5vh}footer{bottom:4vh}button,a{color:inherit;pointer-events:auto;font:inherit;cursor:pointer;background:none;text-decoration:none;border:0;padding:0}button:hover,a:hover{opacity:.78}nav{display:flex;gap:2.5vw;font-size:16px}header b{font-size:23px;letter-spacing:-1px}header b:before{content:'✳';margin-right:9px;font-size:28px;vertical-align:middle}small,footer,.tag{font:bold 14px Consolas,monospace;text-transform:uppercase;letter-spacing:.07em}
+section{min-height:100svh;scroll-snap-align:start;position:relative;display:flex;align-items:center;padding:14vh 7%;isolation:isolate}section:nth-child(even){justify-content:end}
+#hero{display:block;padding:0;background:radial-gradient(ellipse at 50% 70%,#527aff,transparent 65%);overflow:hidden}
+h1{margin:0;position:absolute;top:17%;left:0;width:100%;text-align:center;white-space:nowrap;font:bold 12.35vw/.9 Arial;letter-spacing:-.085em;transform:scaleY(1.55);transform-origin:top}
+.intro{position:absolute;left:4%;bottom:14%;width:26%;font-size:clamp(18px,1.7vw,34px);line-height:1.26;letter-spacing:-.03em}.cta{display:inline-flex;align-items:center;gap:2em;border-radius:4em;background:var(--lime);padding:1em 1.4em;color:var(--ink);font-weight:bold;font-size:clamp(16px,1.45vw,28px)}#hero .cta{position:absolute;right:4%;bottom:14%}
+article{width:50%;max-width:950px}h2{font-size:clamp(44px,min(5.5vw,9vh),112px);letter-spacing:-.065em;line-height:.96;margin:.36em 0 .45em;text-wrap:balance}p{font-size:clamp(18px,min(1.65vw,3vh),32px);line-height:1.34;letter-spacing:-.02em;margin:.72em 0}.tag{border-top:2px solid;display:inline-block;padding-top:10px}strong{font-weight:750}.note{border-left:4px solid;padding-left:1em;font-size:clamp(16px,1.35vw,26px)}#bar{position:fixed;top:0;height:4px;background:currentColor;z-index:6}#next{font-size:24px}#full{font-size:24px}#dots{display:flex;gap:3px}#dots button{width:clamp(16px,3vw,60px);padding:12px 0}#dots button:before{content:'';display:block;background:currentColor;height:4px;opacity:.32}#dots .on:before{opacity:1}
+#stage{position:fixed;top:0;left:0;pointer-events:none;z-index:3;perspective:1200px;width:100%;height:100svh}
+#pager{position:absolute;width:18em;height:11.4em;margin:-5.7em -9em;transform-style:preserve-3d;font-size:min(2.07vw,3.8vh);will-change:transform}
+.slice,.face,.back{position:absolute;inset:0;border-radius:1.65em;background:linear-gradient(125deg,#76777d,#23252a 30%,#090a0d 62%,#393c44);border:1px solid #25262a}
+.back{transform:translateZ(-2.2em) rotateY(180deg);display:grid;place-items:center;color:#ddd;font:bold 1em monospace}
+.face{background:linear-gradient(153deg,#54565e 0%,#282a30 31%,#1b1c21 72%,#35363a);box-shadow:inset .08em .12em .12em #ffffff69,inset -.08em -.13em .14em #0009,inset 0 0 0 .22em #14151a,inset 0 0 0 .29em #676970;display:flex;flex-direction:column;padding:.68em 1em;color:#eee}
+.brand,.keys,.status{display:flex;align-items:center;justify-content:space-between}.brand{height:1.46em;margin:0 .2em .24em;font-weight:900;font-style:italic;letter-spacing:-.04em}.brand span{font-size:.77em}.led{width:.74em;height:.42em;border-radius:1em;background:#ff3921;box-shadow:0 0 .6em #ff2100,inset 0 .08em .1em #fff;animation:blink 2s infinite}.grill{height:.64em;width:3.2em;background:repeating-linear-gradient(90deg,#09090b 0 .14em,#565860 .15em .19em,transparent .2em .32em)}
+.lcd{background:repeating-linear-gradient(0deg,#1722040a 0 1px,transparent 1px 3px),linear-gradient(120deg,#afc585,#d4eaa7 47%,#b1ce86 48%,#c0d98a);color:#1b2b18;border:.36em solid #090b0d;box-shadow:inset .1em .14em .27em #263112a6,0 .05em .05em #999;border-radius:.65em;padding:.5em .7em;height:5.7em;font:bold 1em Consolas,monospace}
+.status{font-size:.59em;border-bottom:.12em solid;padding-bottom:.32em;letter-spacing:.04em}
+#msg{font-size:1.52em;letter-spacing:-.055em;line-height:1.25;margin:.14em 0 .06em;white-space:nowrap}#sub{font-size:.78em}
+.keys{margin:.65em .16em 0}.keys i{display:grid;place-items:center;font:bold .72em Arial;background:linear-gradient(#555760,#25262b);border-radius:.7em;width:3.2em;height:2.15em;box-shadow:0 .17em .1em #000,inset 0 .1em .12em #fff5,0 0 0 .14em #101115}.keys i:last-child{background:linear-gradient(#faff87,#b5db19);color:black;width:5.5em}.keys i:first-child{width:6em;background:repeating-linear-gradient(0deg,#0b0c0e 0 .19em,#414247 .2em .34em);box-shadow:none}
+#shadow{position:fixed;width:28vw;height:4vh;border-radius:100%;background:#0005;filter:blur(16px);transform:translate(-50%,-50%);pointer-events:none}
+#score article{width:56%}.scores{display:grid;grid-template-columns:1fr 1fr;gap:0 1em}.scores div{border-top:1px solid;padding:.55em 0;font-size:clamp(16px,1.48vw,28px)}.scores b{font-family:monospace;margin-right:.6em}
+@keyframes blink{50%{opacity:.4}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.led{animation:none}}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+nav,header small,#shadow{display:none}header,footer{left:6%;right:6%}header{top:0;height:9svh;background:inherit}footer{bottom:0;height:8svh;background:inherit}header b{font-size:19px}#pager{font-size:min(4vw,2.7svh)}h1{font-size:20vw;white-space:normal;line-height:.82;transform:scaleY(1.16);top:14%}.intro{width:88%;left:6%;bottom:21%;text-align:center;font-size:18px}#hero .cta{bottom:11%;left:50%;right:auto;transform:translateX(-50%);white-space:nowrap}section,section:nth-child(even){padding:35svh 6% 11svh;align-items:start;justify-content:start}article,#score article{width:100%}h2{font-size:clamp(36px,8vw,60px)}.scores div{font-size:15px}.tag,footer{font-size:12px}#stage{z-index:2}article{position:relative;z-index:4;background:inherit}#next{font-size:19px}}
+.keys i:not(:first-child){pointer-events:auto;cursor:pointer}.keys i:active{transform:translateY(.12em)}@media(min-width:761px) and (min-aspect-ratio:1/1){#pager{font-size:min(2.07vw,3.8vh,38px)}}@media(max-width:760px) and (max-height:730px){h1{font-size:min(19vw,10vh);top:11%}.intro{font-size:16px}#hero .cta{padding:.75em 1em}#pager{font-size:min(3.9vw,2.1svh)}}
+
+#rules{padding:12svh 5% 11svh}
+#rules article{width:57%;max-width:none}
+#rules h2{font-size:min(5vw,7.5vh);margin:0 0 .38em}
+#rules p{display:flex;align-items:baseline;gap:1em;border-top:1px solid #ffffff42;padding:.58em 0;margin:0;font-size:clamp(16px,min(1.86vw,3.12vh),54px);line-height:1.26}
+#rules b{color:var(--lime);font:700 .8em Consolas,monospace}
+#rules aside{position:absolute;left:5%;top:69svh;width:31%;text-align:center;font:bold min(1.7vw,3.2vh) Arial}
+#rules svg{width:86%;display:block;margin:0 auto .55em;color:var(--lime)}
+#rules path{stroke-dasharray:70 410;animation:trace 7s linear infinite}
+@keyframes trace{from{stroke-dashoffset:70}to{stroke-dashoffset:-410}}
+body.last #shadow,body.last #next{visibility:hidden}
+body.last .keys i{pointer-events:none}
+body.last #msg{text-align:center;font-size:2em;line-height:1.1;margin:.06em 0}
+body.last #sub{text-align:center}
+body.last .led{animation:none;background:#d7ff32;box-shadow:0 0 .45em #b3ff33}
+@media(prefers-reduced-motion:reduce){#rules path{animation:none}}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+#rules{padding:34svh 6% 11svh;display:block}
+#rules aside{position:static;width:100%;display:flex;align-items:center;gap:1em;font-size:16px;margin-bottom:1em}
+#rules svg{margin:0;width:28%}
+#rules article{width:100%}#rules h2{font-size:9vw}#rules p{font-size:18px}
+}
+</style>
+<header><a href="#hero"><b>ЦУ / SRE</b></a><nav><a href="#before">Подготовка</a><a href="#alert">Инцидент</a><a href="#ai">ИИ</a><a href="#score">Баллы</a><a href="#rules">Правила</a></nav><button id="full" aria-label="Полный экран" title="Полный экран (F)">⛶</button></header>
+<div id="bar"></div><main>
+<section id="hero"><h1>INCIDENT GAME</h1><div class="intro">Сегодня вы дежурите в <b>Book Detective</b>. Мы устроим сбой. Ваша задача — заметить его и помочь пользователям.</div><a class="cta" href="#before">Как играть <span>↓</span></a></section>
+<section id="before"><article><div class="tag">До старта</div><h2>Включите запись экрана</h2><p>Запись обязательна на протяжении всей игры. Проверьте, что видны и браузер, и терминал.</p><p>Откройте Book Detective, Faultline и Sage. Проверьте доступ к кластеру через <b>kubectl</b>.</p><p class="note">Объясняйте по ходу работы, какую версию проверяете, что увидели и почему выбрали следующий шаг.</p></article></section>
+<section id="alert"><article><div class="tag">Первый сигнал</div><h2>Что видит пользователь?</h2><p>Сбой может быть в коде, релизе, сети или Kubernetes. Причину заранее не скажем. Покажите алерт или симптом, который заметили сами.</p><p>В Faultline откройте <b>«Мои инциденты» → «Создать инцидент»</b>. Укажите, что сломалось, когда вы это заметили, кого затронуло и насколько это критично.</p><p class="note">Если о сбое первым сообщил преподаватель, это повлияет на оценку за обнаружение. Продолжайте расследование.</p></article></section>
+<section id="ai"><article><div class="tag">Диагностика и ИИ</div><h2>Проверьте свою версию</h2><p>Свяжите симптом с гипотезой. Выберите проверку и скажите, какой результат подтвердит или опровергнет версию.</p><p><b>До обращения к ИИ</b> сами изучите метрики, логи или ресурсы в Sage, kubectl или другом инструменте. Покажите результат. Сузьте поиск до компонента, зависимости или участка сети.</p><p class="note">Готовый ответ ИИ лишает балла за соответствующее самостоятельное решение. Документация и помощь с синтаксисом разрешены. Обоснованная гипотеза засчитывается, даже если она не подтвердилась.</p></article></section>
+<section id="action"><article><div class="tag">Действие или эскалация</div><h2>Кто может это исправить?</h2><p><b>Вы сами.</b> Объясните выбор и снизьте влияние сбоя. Вызов другой команды этот шаг не заменит.</p><p><b>Нужна платформа.</b> Через Faultline вызовите конкретную команду. Объясните, почему зовёте её, передайте симптомы, результаты проверок, что вы не можете проверить сами и точный запрос. Скорость ответа на балл не влияет.</p><p class="note">Обновляйте таймлайн в Faultline по ходу расследования. Для каждого шага фиксируйте время, действие и результат.</p></article></section>
+<section id="finish"><article><div class="tag">Итог расследования</div><h2>Проверьте результат</h2><p><b>Заработало?</b> Повторите проблемное действие и проверьте метрики. Отметьте инцидент решённым и отправьте постмортем. Укажите симптом, охват, начало, конец и длительность каждого периода влияния. Приведите источники, отметьте примерное время.</p><p><b>Сбой продолжается?</b> Оставьте инцидент открытым. В таймлайне укажите симптом, охват, начало влияния, источник, время последней проверки, длительность к этому моменту и следующий шаг.</p><p class="note">Время алерта и закрытия карточки может отличаться от времени влияния на пользователей.</p></article></section>
+<section id="score"><article><div class="tag">Критерии оценивания</div><h2>Как получить 10</h2><div class="scores"></div><p>Даже если сервис ещё лежит, можно получить высокий балл. Покажите ход расследования и объясните, что сделаете дальше и какого результата ждёте.</p><a class="cta" href="#rules">Правила зачёта ↓</a></article></section>
+<section id="rules">
+<aside><svg viewBox="0 0 400 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><defs><polyline id="pulse" points="0,25 95,25 110,18 122,25 158,25 170,35 183,3 197,45 210,25 247,25 266,15 284,25 400,25"/></defs><use href="#pulse" opacity=".28"/><path d="M0 25H95L110 18 122 25H158L170 35 183 3 197 45 210 25H247L266 15 284 25H400" pathLength="400"/></svg>25 декабря · 10:00–11:20 МСК</aside>
+<article><h2>Правила зачёта</h2>
+<p><b>01</b><span>Расследуйте сбой в Book Detective и восстановите сервис. Если нужна помощь платформы, вызовите команду через Faultline и объясните почему.</span></p>
+<p><b>02</b><span>В таймлайне Faultline фиксируйте наблюдения, гипотезы, действия и их результаты.</span></p>
+<p><b>03</b><span>Поиск, ИИ-ассистенты и агенты разрешены. Мы учитываем самостоятельность, поэтому готовые решения из внешних источников могут снизить оценку.</span></p>
+<p><b>04</b><span><strong>Записывайте экран от начала до конца.</strong> Оценку выставим по записи и материалам в Faultline.</span></p>
+</article></section>
+</main>
+<div id="stage" aria-hidden="true"><div id="shadow"></div><div id="pager"><div class="back">FAULTLINE // SRE</div><div class="face"><div class="brand"><div class="led"></div><span>FAULTLINE</span><div class="grill"></div></div><div class="lcd"><div class="status"><span>▂▄▆ BOOK DETECTIVE</span><span id="state"></span><span>▰▰▰</span></div><div id="msg"></div><div id="sub"></div></div><div class="keys"><i></i><i>◀</i><i>▶</i><i>ACK</i></div></div></div></div>
+<footer><span id="num"></span><div id="dots"></div><button id="next" aria-label="Следующий экран">↓</button></footer>
+<script>
+const $=s=>document.querySelector(s),pages=[...document.querySelectorAll('section')],pager=$('#pager'),mobile=matchMedia('(max-width:760px),(max-aspect-ratio:1/1)'),still=matchMedia('(prefers-reduced-motion:reduce)');
+const data=[
+['#173fec','ON CALL','INCIDENT GAME','Дежурный инженер',50,57,-12,-19,10],
+['#dcff46','READY','CHECK LIST','Запись экрана?',26,49,10,19,-9],
+['#ff5738','ПРИМЕР','HTTP 500','Импорт книг · 10:02',74,50,-9,-18,9],
+['#171927','ПРИМЕР','5XX ↑','Изучаем логи',26,48,8,15,-9],
+['#ffe052','ПРИМЕР','ESCALATION','Вызов команды',74,51,-11,-17,8],
+['#b1e6ff','ПРИМЕР','HTTP 200','Импорт книг · 10:14',26,52,9,15,-8],
+['#173fec','SRE','10 БАЛЛОВ','Запись включили?',76,48,-10,-15,10],
+['#151925','МСК','','До 11:20 МСК',20.5,44,-5,9,-4]];
+const last=pages.length-1,clock=new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+function tick(){if(current===last)$('#msg').textContent=clock.format(new Date())}
+setInterval(tick,1000);
+$('.scores').innerHTML=['Обнаружение','Ведение в Faultline','Проверка гипотезы','Локализация','Действие или эскалация','Инструменты диагностики','Постмортем или итог','Своя гипотеза','Своя проверка','Своё решение'].map((t,i)=>'<div><b>'+String(i+1).padStart(2,'0')+'</b>'+t+'</div>').join('');
+for(let i=1;i<=44;i++){let el=document.createElement('div');el.className='slice';el.style.transform='translateZ(-'+i*.05+'em)';if(i===28||i===29)el.style.background='#08090c';pager.prepend(el)}
+let current=-1,tilt=0,frame=0;
+function go(i){pages[Math.max(0,Math.min(i,pages.length-1))].scrollIntoView()}
+pages.forEach((s,i)=>{let b=document.createElement('button');b.title=s.querySelector('h1,h2').textContent;b.setAttribute('aria-label',b.title);b.onclick=()=>go(i);$('#dots').append(b)});
+document.querySelectorAll('.keys i').forEach((el,i)=>{if(i)el.onclick=()=>go(i===1?Math.max(0,current-1):current+1)});
+function render(){
+frame=0;let m=mobile.matches,y=scrollY,idx=0;
+while(idx<pages.length-1&&pages[idx+1].offsetTop<=y)idx++;
+let a=pages[idx],b=pages[idx+1],f=b?Math.max(0,Math.min(1,(y-a.offsetTop)/(b.offsetTop-a.offsetTop))):0;
+let n=idx+(f>=.5?1:0),d=data[n];
+if(n!==current){current=n;document.body.style.backgroundColor=d[0];document.body.style.color=[0,3,6,last].includes(n)?'#fffdf1':'#13151b';
+['state','msg','sub'].forEach((id,j)=>$('#'+id).textContent=d[j+1]);document.body.classList.toggle('last',n===last);tick();$('#num').textContent='0'+(n+1)+' / 0'+pages.length;$('#next').textContent=n===last?'↑':'↓';$('#next').setAttribute('aria-label',n===last?'В начало':'Следующий экран');[...$('#dots').children].forEach((el,i)=>el.classList.toggle('on',i===n))}
+let t=still.matches?+(f>=.5):f*f*(3-2*f),v=k=>data[idx][k]*(1-t)+data[Math.min(idx+1,last)][k]*t;
+let x=m?50:v(4),h=m?(n===0?51:21):v(5);
+pager.style.left=$('#shadow').style.left=x+'%';pager.style.top=h+'%';$('#shadow').style.top=(h+24)+'%';
+let spin=still.matches?0:Math.sin(t*Math.PI)*65;
+pager.style.transform='rotateZ('+v(6)+'deg) rotateY('+(v(7)+(n===last?0:tilt)+spin)+'deg) rotateX('+v(8)+'deg) scale('+(m&&n!==0?.72:n===last?.78:1-spin/220)+')';
+pager.style.opacity=m?Math.max(0,1-Math.abs(pages[n].offsetTop-y)/innerHeight*4):1;
+$('#bar').style.width=(idx+f)/last*100+'%'}
+function update(){if(!frame)frame=requestAnimationFrame(render)}
+addEventListener('scroll',update);addEventListener('resize',update);addEventListener('pointermove',e=>{if(!still.matches&&!mobile.matches){tilt=(e.clientX/innerWidth-.5)*12;update()}});
+$('#next').onclick=()=>go(current+1);
+$('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('#full').textContent='F11'}};
+addEventListener('keydown',e=>{if(e.altKey||e.metaKey||e.ctrlKey)return;if(e.code==='KeyF')$('#full').click();if(e.code==='Space'&&e.target.closest('button,a'))return;let dest={ArrowRight:current+1,ArrowDown:current+1,Space:current+1,PageDown:current+1,ArrowLeft:current-1,ArrowUp:current-1,PageUp:current-1,Home:0,End:last}[e.code];if(dest!==undefined){e.preventDefault();go(dest)}});render()
+</script></html>
